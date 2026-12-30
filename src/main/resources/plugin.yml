@@ -1,0 +1,21 @@
+name: CircuitPlugin
+version: 1.0.0
+main: com.bedrock.circuit.CircuitPlugin
+api-version: '1.21'
+author: Bedrock
+description: Circuit horror entity plugin with ModelEngine animation support and player control mode.
+softdepend:
+  - BetterModel
+  - ModelEngine
+
+commands:
+  bedrock:
+    description: Управление монстром Circuit
+    usage: /bedrock <reload|spawn|use|kill> [имя моба]
+    permission: bedrock.admin
+    permission-message: "§cУ вас нет прав для использования этой команды."
+
+permissions:
+  bedrock.admin:
+    description: Полный доступ к командам /bedrock
+    default: op

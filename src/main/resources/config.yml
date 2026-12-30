@@ -1,0 +1,112 @@
+# ============================================================
+# CircuitPlugin — Конфигурация
+# ============================================================
+
+model:
+  # Имя модели в ModelEngine (plugins/ModelEngine/blueprints/circuit.bbmodel)
+  blueprint-id: "circuit"
+  # Использовать ModelEngine автоматически, если плагин установлен
+  use-model-engine: true
+
+mob:
+  name: "circuit"
+  # Радиус обнаружения игрока без агра (с проверкой видимости через блоки)
+  detect-radius: 15.0
+  # Радиус преследования после агра (на любой стадии)
+  chase-radius: 70.0
+  # Базовая скорость ходьбы (блоков за тик)
+  walk-speed: 0.23
+  # Скорость бега игрока с ускорением ~0.28 блоков/тик
+  # 1.5x быстрее бегущего игрока в обычном агре
+  chase-speed: 0.42
+  # 2.0x быстрее бегущего игрока в режиме ярости
+  rage-speed: 0.56
+
+  # Урон игнорируя броню (1 сердце = 2.0 HP)
+  normal-damage: 6.0        # 3 сердца
+  rage-damage: 10.0         # 5 сердец
+
+  # Шанс захвата и отрывания головы (0.0 - 1.0)
+  normal-grab-chance: 0.05  # 5%
+  rage-grab-chance: 0.20    # 20%
+
+  # Длительность анимаций в тиках (20 тиков = 1 секунда)
+  spawn-duration-ticks: 72       # 3.6s (spawn)
+  grab-duration-ticks: 88        # 4.4s (grab)
+  rage-start-duration-ticks: 92  # 4.6s (rage_start)
+
+  # Через сколько секунд без поимки цели ИИ включает режим ярости (10 минут = 600 сек)
+  ai-rage-trigger-seconds: 600
+  # Если моб застрял столько тиков, телепортироваться рядом с целью
+  stuck-teleport-ticks: 60
+  teleport-min-distance: 7.0
+  teleport-max-distance: 8.0
+
+  # Радиус и шанс редких случайных фраз (record1 / record1_reversed)
+  ambient-sound-radius: 30.0
+  # Проверка каждые 10 секунд (200 тиков); шанс 0.04 = очень редко
+  ambient-sound-chance: 0.04
+
+  # Звук whitenoise рядом с игроком
+  whitenoise-radius: 15.0
+  whitenoise-cooldown-seconds: 25
+  # Длительность whitenoise в тиках перед тем как моб пойдет к игроку
+  whitenoise-duration-ticks: 60
+
+  # Шансы звуков при убийстве игрока (сумма <= 1.0)
+  kill-sound-null-chance: 0.50       # nullkillspkayer (50%)
+  kill-sound-jumpscare-chance: 0.30  # circuit_jumpscare (30%)
+
+  # Ломание блоков 3x3 в режиме ярости
+  rage-break-blocks: true
+  rage-break-blacklist:
+    - BEDROCK
+    - BARRIER
+    - COMMAND_BLOCK
+    - CHAIN_COMMAND_BLOCK
+    - REPEATING_COMMAND_BLOCK
+    - END_PORTAL_FRAME
+    - END_PORTAL
+    - NETHER_PORTAL
+    - STRUCTURE_BLOCK
+    - JIGSAW
+    - LIGHT
+    - REINFORCED_DEEPSLATE
+
+player-control:
+  # КД и длительность режима ярости на Shift + ПКМ
+  rage-cooldown-seconds: 240
+  rage-duration-seconds: 40
+  rage-effect-radius: 40.0
+  rage-glow-seconds: 5
+  rage-darkness-seconds: 40
+
+  # Помехи телевизора на Shift + ЛКМ
+  static-cooldown-seconds: 15
+  static-duration-seconds: 5
+  static-radius: 40.0
+
+  # КД на обычный удар (ЛКМ) и захват (ПКМ) в тиках
+  attack-cooldown-ticks: 14
+  grab-cooldown-ticks: 100
+
+  # Красные фразы во время режима ярости
+  rage-phrases:
+    - "get out"
+    - "errorPlayer702"
+    - "1/2/2"
+    - "bedrock.zip"
+    - "ACTIVE:true"
+
+# Ключи звуков из ресурспака (assets/circuit/sounds.json)
+sounds:
+  heartbeat: "circuit:heartbeat"
+  curvedspawn: "circuit:curvedspawn"
+  integrityphase3loop: "circuit:integrityphase3loop"
+  record1: "circuit:record1"
+  record1_reversed: "circuit:record1_reversed"
+  whitenoise: "circuit:whitenoise"
+  nullkillspkayer: "circuit:nullkillspkayer"
+  circuit_jumpscare: "circuit:circuit_jumpscare"
+  # Длительность лупа integrityphase3loop в тиках для перезапуска
+  chase-loop-ticks: 1260
